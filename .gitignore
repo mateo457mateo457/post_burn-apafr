@@ -9,3 +9,6 @@ __pycache__/
 # Excel lock files
 ~$*
 xeric_points.xlsx
+
+figures/
+tables/

@@ -1,24 +1,20 @@
-"""Describe the columns of the Post Burn ALL DATA file."""
-from pathlib import Path
+import matplotlib.pyplot as plt
 
-import pandas as pd
+cells = pct.astype(str).replace("0", "")
+cells["n"] = pct["n"].map("{:,}".format)
 
-RAW = Path("data/raw/postburn_all_data_2026-04-30/"
-           "Post Burn 2017-2023 ALL DATA FINAL 2025JAN27.xlsx")
-
-df = pd.read_excel(RAW)
-
-summary = pd.DataFrame({
-    "dtype": df.dtypes.astype(str),
-    "non_null": df.notna().sum(),
-    "unique": df.nunique(),
-    "example": pd.Series({c: df[c].dropna().unique()[:5].tolist() for c in df}),
-})
-
-print(f"Rows: {len(df):,}")
-print(summary.to_string())
-summary.to_csv("tables/explore_raw_columns.csv")
-
-df = df.drop(columns=["DateNormalized", "BurnDateNormalized"])
-df.to_csv("data/processed/postburn.csv", index=False)
-print(f"{len(df):,} rows, {df.shape[1]} columns -> data/processed/postburn.csv")
+fig, ax = plt.subplots(figsize=(11, 10))
+ax.axis("off")
+t = ax.table(cellText=cells.values,
+             rowLabels=cells.index,
+             colLabels=["n"] + [f"Code {c}" for c in pct.columns[1:]],
+             loc="center", cellLoc="center")
+t.auto_set_font_size(False)
+t.set_fontsize(8)
+t.scale(1, 1.3)
+for (r, c), cell in t.get_celld().items():
+    if r == 0:
+        cell.set_facecolor("#dddddd")
+fig.tight_layout()
+fig.savefig("figures/Table_phenology_by_species.png", dpi=200)
+plt.show()
