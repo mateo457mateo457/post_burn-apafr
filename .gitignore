@@ -1,0 +1,11 @@
+﻿# data stays local
+data/
+
+# environment and IDE
+.venv/
+.idea/
+__pycache__/
+
+# Excel lock files
+~$*
+xeric_points.xlsx
