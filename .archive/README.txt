@@ -10,3 +10,7 @@ different seasons.
 
 ## Scripts
 - `explore_raw.py`: lists the sheets and columns of the raw data file.
+
+## Branches
+- `main`: contains the raw data and scripts for exploring it.
+- 'v1': contains script(s) for pushing a worksheet listing all the species we have in the main dataset
